@@ -246,7 +246,10 @@
      ------------------------------------------------------------------ */
   var ADMIN_EMAIL = 'admin@ministry-ai.org';
 
-  var CORNERSTONE_SIGNIN = 'https://nextjs-ui.proudmeadow-c311a161.eastus2.azurecontainerapps.io/api/auth/signin?callbackUrl=%2Fcornerstone';
+  /* Cornerstone moved onto the Shepherd stack (2026-11). It signs in at the
+     same app as the churches, and the member's account lands them on
+     /cornerstone. The old proudmeadow address only redirects here now. */
+  var CORNERSTONE_SIGNIN = 'https://app.ministry-ai.org/api/auth/signin?callbackUrl=%2Fcornerstone';
   var SHEPHERD_SIGNIN    = 'https://app.ministry-ai.org/api/auth/signin?callbackUrl=%2Fstudio';
 
   /* ------------------------------------------------------------------
