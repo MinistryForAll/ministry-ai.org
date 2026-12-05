@@ -40,7 +40,7 @@
     var value = btn.getAttribute('data-copy') || '';
     var done = function () {
       var original = btn.textContent;
-      btn.textContent = 'Copied';
+      btn.textContent = (document.documentElement.lang || '').slice(0, 2) === 'ko' ? '복사됨' : 'Copied';
       btn.setAttribute('data-copied', '1');
       setTimeout(function () {
         btn.textContent = original;
@@ -71,4 +71,27 @@
       /* Clipboard unavailable — the address is visible as text anyway. */
     }
   }
+})();
+
+/* Language: remember EN / 한국어 and open pages in it. ------------------ */
+(function () {
+  'use strict';
+  var KEY = 'site_lang';
+  var here = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2);
+  var store = null;
+  try { store = window.localStorage; } catch (e) { /* private mode */ }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('.lang-switch a[data-lang]') : null;
+    if (!a || !store) return;
+    try { store.setItem(KEY, a.getAttribute('data-lang')); } catch (err) { /* ignore */ }
+    // Keep the reader's place on the page.
+    if (location.hash && a.href.indexOf('#') < 0) { e.preventDefault(); location.href = a.href + location.hash; }
+  });
+
+  var chosen = null;
+  try { chosen = store && store.getItem(KEY); } catch (err) { /* ignore */ }
+  if (!chosen || chosen === here) return;
+  var other = document.querySelector('.lang-switch a[data-lang="' + chosen + '"]');
+  if (other) location.replace(other.href + location.hash);
 })();
