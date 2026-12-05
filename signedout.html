@@ -7,6 +7,9 @@
 <meta name="description" content="You have been signed out of MinistryAI.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://ministry-ai.org/signedout.html">
+<link rel="alternate" hreflang="en" href="https://ministry-ai.org/signedout.html">
+<link rel="alternate" hreflang="ko" href="https://ministry-ai.org/ko/signedout.html">
+<link rel="alternate" hreflang="x-default" href="https://ministry-ai.org/signedout.html">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -19,12 +22,12 @@
   /* A quiet landing. One message, one action, nothing else to decide. */
   body { display: flex; flex-direction: column; min-height: 100vh; }
 
-  .bar { padding: 26px 48px; }
-  .bar a {
+  .bar { padding: 26px 48px; display: flex; align-items: center; justify-content: space-between; }
+  .bar > a {
     font-family: var(--serif); font-size: 19px; font-weight: 700;
     color: var(--ink); text-decoration: none; letter-spacing: -0.01em;
   }
-  .bar a span { color: var(--gold-2); }
+  .bar > a span { color: var(--gold-2); }
 
   main {
     flex: 1; display: flex; align-items: center; justify-content: center;
@@ -89,6 +92,10 @@
 
 <div class="bar">
   <a href="index.html">Ministry<span>AI</span></a>
+  <div class="lang-switch" role="group" aria-label="Language / 언어">
+    <a href="signedout.html" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a>
+    <a href="ko/signedout.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a>
+  </div>
 </div>
 
 <main>
@@ -121,6 +128,8 @@
   <a href="privacy.html">Privacy</a><br>
   © 2026 MinistryAI · A 501(c)(3) nonprofit organization
 </div>
+
+<script src="site.js"></script>
 
 </body>
 </html>

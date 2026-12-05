@@ -235,3 +235,16 @@ a { color: var(--green-2); }
   * { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Language switch (EN | 한국어) ---------------------------------------- */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; }
+.lang-switch a {
+  padding: 4px 8px; border-radius: 6px; color: inherit; opacity: 0.65;
+  text-decoration: none; line-height: 1;
+}
+.lang-switch a:hover { opacity: 1; }
+.lang-switch a[aria-current] { opacity: 1; font-weight: 600; }
+.lang-switch a + a { border-left: 1px solid currentColor; border-radius: 0 6px 6px 0; }
+
+/* Korean pages: a font with Hangul, and no mid-word breaks. */
+html[lang="ko"] body { font-family: 'Noto Sans KR', 'Inter', system-ui, sans-serif; word-break: keep-all; }
